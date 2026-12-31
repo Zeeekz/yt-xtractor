@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-xtractor"
+version = "1.0.0"
+description = "Download videos from YouTube (regular videos and Shorts)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Zeekz" }]
+keywords = ["youtube", "shorts", "downloader", "video"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.12",
+    "Environment :: Console",
+]
+
+[project.scripts]
+ytxtractor = "ytxtractor:main"
+
+[tool.setuptools]
+py-modules = ["ytxtractor"]
