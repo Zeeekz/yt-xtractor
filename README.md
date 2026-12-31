@@ -11,6 +11,16 @@ Give YT-XTractor a YouTube URL and it saves the video for you: normal `watch` li
 
 Created by **Zeekz**.
 
+## Screenshots
+
+![Interactive menu](screenshots/menu.png)
+
+![Session settings](screenshots/settings.png)
+
+![Downloading a Short](screenshots/download.png)
+
+![Listing available formats](screenshots/formats.png)
+
 ## Features
 
 - **Regular videos and Shorts** — `watch?v=...`, `youtu.be/...`, `/shorts/...`, `/embed/...`, and `/live/...` URLs all work the same way
