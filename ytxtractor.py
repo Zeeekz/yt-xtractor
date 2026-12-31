@@ -88,13 +88,22 @@ SETTING_DEFAULTS = {
 }
 
 BANNER_LINES = [
+    "██╗   ██╗████████╗      ██╗  ██╗████████╗██████╗  █████╗  ██████╗████████╗ ██████╗ ██████╗ ",
+    "╚██╗ ██╔╝╚══██╔══╝      ╚██╗██╔╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗",
+    " ╚████╔╝    ██║   █████╗ ╚███╔╝    ██║   ██████╔╝███████║██║        ██║   ██║   ██║██████╔╝",
+    "  ╚██╔╝     ██║   ╚════╝ ██╔██╗    ██║   ██╔══██╗██╔══██║██║        ██║   ██║   ██║██╔══██╗",
+    "   ██║      ██║         ██╔╝ ██╗   ██║   ██║  ██║██║  ██║╚██████╗   ██║   ╚██████╔╝██║  ██║",
+    "   ╚═╝      ╚═╝         ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝",
+]
+# Fallback for terminals too narrow for the full banner
+BANNER_COMPACT_LINES = [
     "█   █ █████       █   █ █████ ████   ███   ████ █████  ███  ████ ",
     "█   █   █          █ █    █   █   █ █   █ █       █   █   █ █   █",
     " ███    █    ███    █     █   ████  █████ █       █   █   █ ████ ",
     "  █     █          █ █    █   █  █  █   █ █       █   █   █ █  █ ",
     "  █     █         █   █   █   █   █ █   █  ████   █    ███  █   █",
 ]
-BANNER_COLOR_GRADIENT = [51, 45, 39, 63, 99]
+BANNER_COLOR_GRADIENT = [209, 203, 196, 197, 161, 125]
 
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -268,8 +277,11 @@ class _RedirectGuard(urllib.request.HTTPRedirectHandler):
 
 
 def print_banner() -> None:
+    lines = BANNER_LINES
+    if shutil.get_terminal_size().columns < len(BANNER_LINES[0]):
+        lines = BANNER_COMPACT_LINES
     print()
-    for line, color_code in zip(BANNER_LINES, BANNER_COLOR_GRADIENT):
+    for line, color_code in zip(lines, BANNER_COLOR_GRADIENT):
         print(paint(color_code, line))
     print(paint(245, "  YouTube video downloader"))
     print()
