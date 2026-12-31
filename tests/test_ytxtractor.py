@@ -1787,6 +1787,20 @@ class HardeningTests(unittest.TestCase):
         )
         self.assertEqual(same_host.get_header("Cookie"), "SID=secret")
 
+    def test_player_request_sends_no_api_key(self):
+        client = ytxtractor.YouTubeClient()
+        response = io.BytesIO(b"{}")
+        with mock.patch.object(client, "_open", return_value=response) as opened:
+            client.player(VIDEO_ID, "visionos")
+        url = opened.call_args.args[0]
+        self.assertNotIn("key=", url)
+        header_names = {name.lower() for name in opened.call_args.kwargs["headers"]}
+        self.assertNotIn("x-goog-api-key", header_names)
+
+    def test_source_contains_no_google_api_key(self):
+        source = Path(ytxtractor.__file__).read_text(encoding="utf-8")
+        self.assertNotRegex(source, r"AIza[0-9A-Za-z_-]{35}")
+
     def test_cookie_control_characters_rejected(self):
         with self.assertRaises(ytxtractor.YTError):
             ytxtractor.YouTubeClient(cookie="SID=abc\nX-Evil: 1")
